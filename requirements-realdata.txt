@@ -1,0 +1,13 @@
+# Optional real-data dependencies for Cyborg-Quant-Pipeline
+# These are NOT in requirements.txt (not needed for offline MVP).
+# Install ONLY when enabling real-data providers via REAL_DATA_ENABLED=true.
+#
+# Usage:
+#   pip install -r requirements-realdata.txt
+#
+# After installing, set in .env:
+#   REAL_DATA_ENABLED=true
+#   YFINANCE_PROVIDER_ENABLED=true   # for yfinance price data
+#   SEC_PROVIDER_ENABLED=true        # for SEC EDGAR (uses stdlib urllib, no extra package)
+
+yfinance>=0.2.0

@@ -1,0 +1,5 @@
+ticker,quantity,market_value,cost_basis,unrealized_pnl,unrealized_pnl_pct
+TSLA,50,12250.00,11500.00,750.00,6.52
+NVDA,30,16500.00,14100.00,2400.00,17.02
+AAPL,100,18900.00,17800.00,1100.00,6.18
+SPY,20,10800.00,10200.00,600.00,5.88

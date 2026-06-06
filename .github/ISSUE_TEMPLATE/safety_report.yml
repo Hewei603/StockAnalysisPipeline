@@ -1,0 +1,29 @@
+name: Safety Report
+description: Report a safety or security concern
+title: "[Safety] "
+labels: ["safety"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **IMPORTANT**: If this is a sensitive security vulnerability, please use
+        responsible disclosure (see SECURITY.md) instead of a public issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Safety concern description
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - "Potential live trading enablement"
+        - "Secret/credential exposure"
+        - "Dependency vulnerability"
+        - "Other safety concern"
+    validations:
+      required: true

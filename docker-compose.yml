@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  cyborg-quant:
+    build: .
+    volumes:
+      - ./data:/app/data
+    environment:
+      - APP_ENV=local
+      - REPORT_ONLY=true
+      - LIVE_TRADING_ENABLED=false
+      - PAPER_TRADING_ENABLED=false
+      - REAL_DATA_ENABLED=false
+    # Secrets: use docker secrets or env_file, never bake into image
+    # env_file: .env

@@ -1,0 +1,65 @@
+# Cyborg-Quant-Pipeline — default configuration (safe defaults, no secrets)
+# Override with environment variables or config/local.yaml
+
+app:
+  env: local
+
+safety:
+  report_only: true
+  live_trading_enabled: false
+  paper_trading_enabled: false
+
+data:
+  real_data_enabled: false
+  sec_provider_enabled: false
+  yfinance_provider_enabled: false
+  real_data_fail_closed: true
+  cache_dir: data/cache
+
+sec:
+  user_agent: "Cyborg-Quant-Pipeline research@example.com"
+  rate_limit_per_second: 5
+  cache_ttl_seconds: 86400
+
+yfinance:
+  cache_ttl_seconds: 900
+  price_mode: RESEARCH_ONLY
+
+universe:
+  watchlist: "TSLA,NVDA,AAPL,MSFT,SPY,QQQ"
+  max_candidates: 10
+
+risk:
+  max_margin_usage_pct: 0.35
+  max_new_position_pct: 0.02
+  max_single_name_exposure_pct: 0.08
+  min_confidence_for_risk_increase: 0.70
+  block_short_selling: true
+  block_options: true
+  block_leveraged_etf_buy: true
+  block_low_price_stocks: true
+  min_price_for_buy: 1.00
+  max_daily_trade_count: 10
+  cash_buffer_minimum: 1000.0
+
+account:
+  default_account_value: 100000
+  default_cash: 20000
+  default_buying_power: 50000
+  default_margin_used: 10000
+
+notifications:
+  enabled: false
+  dry_run: true
+  generic_webhook_url: ""
+  feishu_webhook_url: ""
+
+paper_trading:
+  order_requires_approval: true
+
+reasoning:
+  tradingagents_enabled: false
+
+approval:
+  secret: ""
+  token_ttl_seconds: 3600
