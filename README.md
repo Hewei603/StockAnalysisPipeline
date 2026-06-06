@@ -120,6 +120,8 @@ src/main.py (Pipeline Orchestrator)
 
 ## external/OpenClaw 的使用方式
 
+> **可选**: `external/OpenClaw` 是本地参考仓库，CI 和默认流水线无需其存在即可运行。
+
 OpenClaw 是 TypeScript/Node.js 多渠道 AI 网关（external/openclaw-main/）。
 
 **MVP 中**: 参考其通知/渠道/网关设计思路，不直接导入。
@@ -135,6 +137,8 @@ OpenClaw 是 TypeScript/Node.js 多渠道 AI 网关（external/openclaw-main/）
 ---
 
 ## external/TradingAgents 的使用方式
+
+> **可选**: `external/TradingAgents` 是本地参考仓库，CI 和默认流水线无需其存在即可运行。
 
 TradingAgents 是 Python LangGraph 多智能体金融框架（external/TradingAgents-main/）。
 

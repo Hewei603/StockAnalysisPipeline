@@ -36,23 +36,27 @@ class ExternalRepoInfo:
         return self.detected_path is not None and self.detected_path.is_dir()
 
 
-def _find_dir(candidates: list[str]) -> tuple[Optional[Path], Optional[str]]:
+def _find_dir(candidates: list[str], external_root: Path) -> tuple[Optional[Path], Optional[str]]:
     for name in candidates:
-        p = _EXTERNAL_ROOT / name
+        p = external_root / name
         if p.is_dir():
             return p, name
     return None, None
 
 
-def detect_external_repos() -> dict[str, ExternalRepoInfo]:
+def detect_external_repos(project_root: Optional[Path] = None) -> dict[str, ExternalRepoInfo]:
     """Detect both external repos and return info objects.
 
     Works regardless of whether repos are named:
       OpenClaw / openclaw-main
       TradingAgents / TradingAgents-main
+
+    External repos are optional — if absent, found=False is returned, not an error.
+    Pass project_root to override the default (useful for testing).
     """
-    oc_path, oc_name = _find_dir(_OPENCLAW_CANDIDATES)
-    ta_path, ta_name = _find_dir(_TRADINGAGENTS_CANDIDATES)
+    external_root = (project_root if project_root is not None else _PROJECT_ROOT) / "external"
+    oc_path, oc_name = _find_dir(_OPENCLAW_CANDIDATES, external_root)
+    ta_path, ta_name = _find_dir(_TRADINGAGENTS_CANDIDATES, external_root)
 
     openclaw = ExternalRepoInfo(
         canonical_name="OpenClaw",
@@ -85,12 +89,12 @@ def detect_external_repos() -> dict[str, ExternalRepoInfo]:
 
 
 def get_openclaw_path() -> Optional[Path]:
-    path, _ = _find_dir(_OPENCLAW_CANDIDATES)
+    path, _ = _find_dir(_OPENCLAW_CANDIDATES, _EXTERNAL_ROOT)
     return path
 
 
 def get_tradingagents_path() -> Optional[Path]:
-    path, _ = _find_dir(_TRADINGAGENTS_CANDIDATES)
+    path, _ = _find_dir(_TRADINGAGENTS_CANDIDATES, _EXTERNAL_ROOT)
     return path
 
 

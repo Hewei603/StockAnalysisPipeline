@@ -17,14 +17,22 @@ def test_detect_returns_both_canonical_names():
     assert "TradingAgents" in repos
 
 
-def test_at_least_one_variant_detected():
-    """At least one variant of each repo should be present in external/."""
-    repos = detect_external_repos()
-    # If repo folders exist (they do in this project), found should be True
-    oc = repos["OpenClaw"]
-    ta = repos["TradingAgents"]
-    # Both should be found since we have openclaw-main and TradingAgents-main
-    assert oc.found or ta.found, "Expected at least one external repo to be detected"
+def test_missing_external_repos_are_allowed(tmp_path):
+    """External repos are optional — absence returns found=False, not an error."""
+    repos = detect_external_repos(project_root=tmp_path)
+    assert "OpenClaw" in repos
+    assert "TradingAgents" in repos
+    assert repos["OpenClaw"].found is False
+    assert repos["TradingAgents"].found is False
+
+
+def test_detects_external_repo_variants(tmp_path):
+    """Variant folder names (e.g. openclaw-main) are detected correctly."""
+    (tmp_path / "external" / "openclaw-main").mkdir(parents=True)
+    (tmp_path / "external" / "TradingAgents-main").mkdir(parents=True)
+    repos = detect_external_repos(project_root=tmp_path)
+    assert repos["OpenClaw"].found is True
+    assert repos["TradingAgents"].found is True
 
 
 def test_openclaw_canonical_name():
